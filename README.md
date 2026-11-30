@@ -264,7 +264,6 @@ XML은 `DELETE FROM` 대신 `UPDATE BOARD SET BOARD_STATUS = 'N'`을 실행합�
 
 이 문서가 기준으로 삼은 `main`에는 이전 보완 브랜치 `codex/fix-board-member-access`의 변경이 아직 반영되지 않았습니다.
 
-- Spring Boot 게시판의 반환 이름은 `SpringBootBoard`, 실제 HTML 파일은 `SpringbootBoard.html`로 대소문자가 다릅니다.
 - 글·댓글 수정과 삭제는 화면에서 버튼을 숨기는 것에 더해 서버와 SQL에서 작성자를 확인해야 합니다. 현재 `main`의 일반 수정·삭제 SQL에는 작성자 조건이 없습니다.
 - 로그인 검사는 [WebMvcConfig.java](src/main/java/com/kh/spring/common/config/WebMvcConfig.java)의 인터셉터 경로 설정을 따릅니다. `.bo` 요청은 로그인 후 접근하도록 연결되어 있습니다.
 
