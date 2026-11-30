@@ -234,7 +234,7 @@ public class BoardController {
                             @RequestParam("cateNo") int cateNo, Model model) {
         Board board = bService.selectBoardWithIncrementCount(bId, cateNo);
         if(board != null) {
-            model.addAttribute("b", board);
+            model.addAttribute("board", board);
             model.addAttribute("page", page);
             return "BoardDetail";
         } else {
@@ -274,7 +274,7 @@ public class BoardController {
             ra.addAttribute("bId", board.getBoardNo());
             ra.addAttribute("page", page);
             ra.addAttribute("cateNo", cateNo);
-            return "redirect:" + getBoardRedirect(cateNo);
+            return getBoardRedirect(cateNo);
         } else {
             throw new BoardException("게시글 수정 실패");
         }

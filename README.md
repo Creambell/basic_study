@@ -183,7 +183,7 @@ int insertBoard(Board b);
 | 등록 C | POST `insertBoard.bo` | `insertBoard()` | `insertBoard` | 성공 후 카테고리 목록으로 이동 |
 | 상세 R | GET `selectBoard.bo?bId=글번호&page=1&cateNo=100` | `selectBoard()` | `selectBoard`, 조건에 따라 `updateBoardCount` | `BoardDetail.html` |
 | 수정 폼 | GET `editBoard.bo?bId=글번호&page=1&cateNo=100` | `editBoard()` | `selectBoard` | `UserBoardEdit.html` |
-| 수정 U | POST `updateBoard.bo` | `updateBoard()` | `updateBoard` | 목록 이동 의도, 아래 주의점 참고 |
+| 수정 U | POST `updateBoard.bo` | `updateBoard()` | `updateBoard` | 카테고리 목록으로 이동 |
 | 삭제 D | POST `deleteBoard.bo` | `deleteBoard()` | `deleteBoard` | 카테고리 목록으로 이동 |
 
 ### C — 글 등록
@@ -264,8 +264,6 @@ XML은 `DELETE FROM` 대신 `UPDATE BOARD SET BOARD_STATUS = 'N'`을 실행합�
 
 이 문서가 기준으로 삼은 `main`에는 이전 보완 브랜치 `codex/fix-board-member-access`의 변경이 아직 반영되지 않았습니다.
 
-- 수정 성공 분기에서 `"redirect:" + getBoardRedirect(cateNo)`를 반환합니다. helper 자체에 이미 `redirect:`가 있어 이동 문자열이 중복됩니다.
-- `viewBoard.bo`는 Model에 `b`를 넣지만 상세 템플릿은 `board`를 참조합니다. 위 CRUD 학습은 `selectBoard.bo`를 기준으로 따라가세요.
 - Spring Boot 게시판의 반환 이름은 `SpringBootBoard`, 실제 HTML 파일은 `SpringbootBoard.html`로 대소문자가 다릅니다.
 - 글·댓글 수정과 삭제는 화면에서 버튼을 숨기는 것에 더해 서버와 SQL에서 작성자를 확인해야 합니다. 현재 `main`의 일반 수정·삭제 SQL에는 작성자 조건이 없습니다.
 - 로그인 검사는 [WebMvcConfig.java](src/main/java/com/kh/spring/common/config/WebMvcConfig.java)의 인터셉터 경로 설정을 따릅니다. `.bo` 요청은 로그인 후 접근하도록 연결되어 있습니다.
