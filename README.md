@@ -267,6 +267,8 @@ XML은 `DELETE FROM` 대신 `UPDATE BOARD SET BOARD_STATUS = 'N'`을 실행합�
 - 글·댓글 수정과 삭제는 화면에서 버튼을 숨기는 것에 더해 서버와 SQL에서 작성자를 확인해야 합니다. 현재 `main`의 일반 수정·삭제 SQL에는 작성자 조건이 없습니다.
 - 로그인 검사는 [WebMvcConfig.java](src/main/java/com/kh/spring/common/config/WebMvcConfig.java)의 인터셉터 경로 설정을 따릅니다. `.bo` 요청은 로그인 후 접근하도록 연결되어 있습니다.
 
+- 관리자 인터셉터는 `.ad`와 `.adm` 요청에 적용됩니다. `isAdmin`이 `Y`인 세션만 허용하며, 공개 이미지 조회의 기존 제외 경로는 유지합니다.
+
 ## 9. 코드 읽는 추천 순서
 
 [writeBoard.html](src/main/resources/templates/views/board/writeBoard.html)에서 폼 action과 name을 확인한 뒤, [BoardController.java](src/main/java/com/kh/spring/board/controller/BoardController.java)의 `insertBoard()`를 찾으세요. 이어서 [BoardService.java](src/main/java/com/kh/spring/board/model/service/BoardService.java) → [BoardServiceImpl.java](src/main/java/com/kh/spring/board/model/service/BoardServiceImpl.java) → [BoardMapper.java](src/main/java/com/kh/spring/board/model/dao/BoardMapper.java) → [board-mapper.xml](src/main/resources/mappers/board-mapper.xml)의 `insertBoard`를 따라가면 됩니다.
