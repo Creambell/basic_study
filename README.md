@@ -214,6 +214,8 @@ Controller의 `model.addAttribute("board", list)`가 목록 데이터를 화면�
 
 Controller → `BoardService.updateBoard()` → `BoardServiceImpl.updateBoard()` → `BoardMapper.updateBoard()` → XML UPDATE 순서로 실행됩니다. 어떤 글을 바꿀지는 `WHERE BOARD_NO = #{boardNo}`가 결정합니다.
 
+게시글 수정 SQL은 최초 작성일인 `CREATE_DATE`를 유지하고 `UPDATE_DATE`를 갱신합니다.
+
 ### D — 글 삭제
 
 [BoardDetail.html](src/main/resources/templates/views/board/BoardDetail.html)의 삭제 확인 버튼은 폼 action을 `deleteBoard.bo`로 설정해 전송합니다. 폼의 `bId`가 Controller의 `@RequestParam("bId")`로 들어갑니다.

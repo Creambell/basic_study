@@ -46,7 +46,7 @@
    
    <update id="updateBoard">
        update board
-       set board_title = #{boardTitle}, board_content = #{boardContent}, CREATE_DATE = sysdate, CATE_NO = #{cateNo}
+       set board_title = #{boardTitle}, board_content = #{boardContent}, UPDATE_DATE = sysdate, CATE_NO = #{cateNo}
        where board_NO = #{boardNo}
    </update>
    
