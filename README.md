@@ -260,6 +260,8 @@ XML은 `DELETE FROM` 대신 `UPDATE BOARD SET BOARD_STATUS = 'N'`을 실행합�
 
 새 필드를 추가한다면 DB 컬럼, `Board.java`, INSERT·SELECT·UPDATE SQL, 입력 폼, 출력 화면을 함께 맞춥니다.
 
+회원 정보 수정의 사용자 번호와 아이디는 로그인 세션에서 가져옵니다. 폼에서 다른 아이디를 보내도 수정 후 재조회는 로그인한 사용자를 기준으로 처리합니다.
+
 ## 8. 공부하면서 확인할 현재 코드의 주의점
 
 이 문서가 기준으로 삼은 `main`에는 이전 보완 브랜치 `codex/fix-board-member-access`의 변경이 아직 반영되지 않았습니다.

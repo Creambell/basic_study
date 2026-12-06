@@ -106,7 +106,7 @@ public class MemberController {
 	public String updateMember(@ModelAttribute Member m,
 	                           @RequestParam(value="currentPwd") String currentPwd,
 	                           @RequestParam(value="userPwd", required = false) String userPwd,
-	                           @SessionAttribute(name = "loginUser", required = false) Member loginUser,
+	                           @SessionAttribute("loginUser") Member loginUser,
 	                           Model model) {
 		
 	    	//현재 비번 입력하고, 암호화 풀고 비교하고 일치할 경우
@@ -120,6 +120,7 @@ public class MemberController {
 	    	    m.setUserPwd(loginUser.getUserPwd());
 	    	}
 	        m.setUserNo(loginUser.getUserNo());
+	        m.setUserId(loginUser.getUserId());
 	        
 	        int result = mService.updateMember(m);
 	        
