@@ -39,10 +39,8 @@ public class MemberController {
 	
 	@PostMapping("login.me")
 	public String login(@ModelAttribute Member m, Model model) {
-	    System.out.println("입력된 사용자 정보: " + m);
 	    
 	    Member loginUser = mService.login(m);
-	    System.out.println("DB에서 조회된 사용자: " + loginUser);
 	    
 	    if (loginUser == null) {
 	        throw new MemberException("사용자를 찾을 수 없습니다.");
@@ -67,7 +65,6 @@ public class MemberController {
 	public String insertMember(@ModelAttribute Member m){
 		
 		m.setUserPwd(bcrypt.encode(m.getUserPwd()));
-		System.out.println(m);
 		int result = mService.insertMember(m);
 		if (result > 0) {
 			return "redirect:home.do";
@@ -129,7 +126,6 @@ public class MemberController {
 	        //업데이트 된거 잇으면 
 	        if (result > 0) {
 	            Member updatedUser = mService.login(m);
-	            System.out.println("업데이트 후 조회된 회원 정보: " + updatedUser);
 	            
 	            model.addAttribute("loginUser", updatedUser);
 				return "redirect:myInfo.me";
