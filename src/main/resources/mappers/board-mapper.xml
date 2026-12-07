@@ -152,8 +152,8 @@
     <select id="selectBoardListByCategory" parameterType="_int" resultType="Board">
        SELECT *
        FROM BOARD
-       WHERE CATE_NO = #{cateNo}
-         ORDER BY CREATE_DATE DESC
+       WHERE CATE_NO = #{cateNo} AND BOARD_STATUS = 'Y'
+         ORDER BY CREATE_DATE DESC, BOARD_NO DESC
    </select>
    
    <!-- 내 작성글 수 세기 -->
