@@ -475,7 +475,7 @@ public class BoardController {
 		
 		Member loginUser = (Member) session.getAttribute("loginUser");
 	    if (loginUser == null) {
-	        return "redirect:login.me"; 
+	        return "redirect:loginView.me"; 
 	    }
         String userId = ((Member)session.getAttribute("loginUser")).getUserId();
         
@@ -504,7 +504,7 @@ public class BoardController {
 		
 		Member loginUser = (Member) session.getAttribute("loginUser");
 	    if (loginUser == null) {
-	        return "redirect:login.me"; 
+	        return "redirect:loginView.me"; 
 	    }
         String userId = ((Member)session.getAttribute("loginUser")).getUserId();
         
