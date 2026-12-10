@@ -39,14 +39,14 @@
 		SELECT COUNT(*) 
 		FROM board 
 		JOIN "USER" ON board_writer_no = user_no
-		WHERE user_no = #{userNo}
+		WHERE user_no = #{userNo} AND board_status = 'Y'
 	</select>
 	
 	<select id="countMemberReply" resultType="int" parameterType="int"> 
 		SELECT COUNT(*) 
 		FROM reply 
 		JOIN "USER" ON re_writer_no = user_no
-		WHERE user_no = #{userNo}
+		WHERE user_no = #{userNo} AND re_status = 'Y'
 	</select>
 	
 	<update id="deleteMember">	
