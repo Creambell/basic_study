@@ -225,7 +225,7 @@
  	 
  	    // 전체 선택 체크박스 이벤트 핸들러 추가
  	    $('#selectAllCheckbox').change(function() {
- 	        $('.reply-checkbox').prop('checked', $(this).is(':checked'));
+ 	        $('.reply-checkbox:enabled').prop('checked', $(this).is(':checked'));
  	    });
  	
  	    // 댓글 목록 불러오기 함수
@@ -292,7 +292,7 @@
  	
  	// 댓글 수정 버튼 클릭 이벤트
         $('#editButton').click(function() {
-            var selectedReply = $('.reply-checkbox:checked');
+            var selectedReply = $('.reply-checkbox:enabled:checked');
             if(selectedReply.length !== 1) {
                 alert('수정할 댓글을 하나만 선택해주세요.');
                 return;
@@ -326,7 +326,7 @@
 
         // 댓글 삭제 버튼 클릭 이벤트
         $('#deleteButton').click(function() {
-            var selectedReplies = $('.reply-checkbox:checked');
+            var selectedReplies = $('.reply-checkbox:enabled:checked');
             if(selectedReplies.length === 0) {
                 alert('삭제할 댓글을 선택해주세요.');
                 return;
